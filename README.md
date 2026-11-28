@@ -76,6 +76,22 @@ Then ask the agent to protect the project against REA. Discovery and setup vary
 by agent; consult its documentation. The skill is guidance, not a guarantee or
 automatic deployment. The two copies in this repository must stay identical.
 
+### Protection agents
+
+The `anti-rea-protector` implementation agent uses the skill to inspect a
+project, make appropriate code changes and verify them. It is available for
+[Copilot](.github/agents/anti-rea-protector.agent.md),
+[Claude Code](.claude/agents/anti-rea-protector.md) and
+[Codex](.codex/agents/anti-rea-protector.toml).
+
+To use it in another repository, copy the agent file to the same relative
+location in that repository and install the skill as described above. Select
+or ask your agent to invoke `anti-rea-protector`, then describe the project
+and the assets to protect. Agent discovery and invocation depend on the
+product and its configuration. Other AI agents can use the skill instructions
+directly. Installing an agent alone does not protect or deploy a project; live
+enforcement still requires an explicit decision.
+
 ---
 
 ## Packages
