@@ -58,13 +58,23 @@ Shipping a security tool means being honest about its guarantees. Antirea has **
 
 ## Agent skill
 
-The [`anti-rea` skill](.claude/skills/anti-rea/SKILL.md) helps GitHub Copilot
-and Claude Code assess and implement layered defenses in an authorized project.
-To use it in another repository, copy the entire `.claude/skills/anti-rea`
-directory into that repository's `.claude/skills/` directory, then ask the
-agent to protect the project against REA. Both agents support this project
-skill location; check your agent's setup if it does not discover the skill.
-The skill is guidance, not a guarantee or automatic deployment.
+The [`anti-rea` skill](.agents/skills/anti-rea/SKILL.md) helps AI coding agents
+assess and implement layered defenses in an authorized project. It uses the
+open Agent Skills format and is available in both `.agents/skills/` and
+`.claude/skills/` for discovery by different agents.
+
+To use it in another repository, copy one `anti-rea` directory to the location
+your agent supports:
+
+- **Codex:** `.agents/skills/anti-rea/`.
+- **Claude Code:** `.claude/skills/anti-rea/`.
+- **GitHub Copilot:** either location, depending on the Copilot surface.
+- **Other agents:** use their documented skills directory or, if they do not
+  support skill discovery, provide the `SKILL.md` content as task instructions.
+
+Then ask the agent to protect the project against REA. Discovery and setup vary
+by agent; consult its documentation. The skill is guidance, not a guarantee or
+automatic deployment. The two copies in this repository must stay identical.
 
 ---
 
