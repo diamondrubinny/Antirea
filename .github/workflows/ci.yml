@@ -67,6 +67,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Check portable skill copies match
+        run: cmp .agents/skills/anti-rea/SKILL.md .claude/skills/anti-rea/SKILL.md
       - uses: actions/setup-node@v7
         with:
           node-version: 24

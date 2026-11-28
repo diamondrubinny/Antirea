@@ -56,6 +56,44 @@ Shipping a security tool means being honest about its guarantees. Antirea has **
 
 ---
 
+## Agent skill
+
+The [`anti-rea` skill](.agents/skills/anti-rea/SKILL.md) helps AI coding agents
+assess and implement layered defenses in an authorized project. It uses the
+open Agent Skills format and is available in both `.agents/skills/` and
+`.claude/skills/` for discovery by different agents.
+
+To use it in another repository, copy one `anti-rea` directory to the location
+your agent supports:
+
+- **Codex:** `.agents/skills/anti-rea/`.
+- **Claude Code:** `.claude/skills/anti-rea/`.
+- **GitHub Copilot:** either location, depending on the Copilot surface.
+- **Other agents:** use their documented skills directory or, if they do not
+  support skill discovery, provide the `SKILL.md` content as task instructions.
+
+Then ask the agent to protect the project against REA. Discovery and setup vary
+by agent; consult its documentation. The skill is guidance, not a guarantee or
+automatic deployment. The two copies in this repository must stay identical.
+
+### Protection agents
+
+The `anti-rea-protector` implementation agent uses the skill to inspect a
+project, make appropriate code changes and verify them. It is available for
+[Copilot](.github/agents/anti-rea-protector.agent.md),
+[Claude Code](.claude/agents/anti-rea-protector.md) and
+[Codex](.codex/agents/anti-rea-protector.toml).
+
+To use it in another repository, copy the agent file to the same relative
+location in that repository and install the skill as described above. Select
+or ask your agent to invoke `anti-rea-protector`, then describe the project
+and the assets to protect. Agent discovery and invocation depend on the
+product and its configuration. Other AI agents can use the skill instructions
+directly. Installing an agent alone does not protect or deploy a project; live
+enforcement still requires an explicit decision.
+
+---
+
 ## Packages
 
 | Package | Role |
