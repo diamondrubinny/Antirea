@@ -4,9 +4,9 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
 ![Node](https://img.shields.io/badge/node-%E2%89%A522-brightgreen.svg)
 
-**Drop-in protection against reverse-engineering and cloning, with a control panel that shows who tried, from where, and how often.**
+**Layered defenses against reverse-engineering and cloning, with a control panel and AI coding-agent tools for protecting projects.**
 
-Any website, SaaS, or app can add Antirea to deter analysis tools (including CDP/DevTools-based ones such as REA), serve decoys to detected harvesters, and — for the logic that actually matters — run it on the server where it can never be reverse-engineered.
+Antirea helps websites, SaaS products and apps deter analysis tools (including CDP/DevTools-based tools such as REA), serve decoys to detected harvesters, and keep proprietary logic on the server instead of shipping it to the browser. Its [AI skill and protection agents](#ai-protection-skill-and-agents) help coding agents assess and implement defenses in authorized projects.
 
 > 🌍 Control panel available in English, עברית, Español, Français, Deutsch, العربية, Português, Русский, 中文.
 
@@ -56,12 +56,17 @@ Shipping a security tool means being honest about its guarantees. Antirea has **
 
 ---
 
-## Agent skill
+## AI protection skill and agents
 
 The [`anti-rea` skill](.agents/skills/anti-rea/SKILL.md) helps AI coding agents
 assess and implement layered defenses in an authorized project. It uses the
 open Agent Skills format and is available in both `.agents/skills/` and
 `.claude/skills/` for discovery by different agents.
+
+The skill guides an agent to inspect exposed code and deployment boundaries,
+move suitable proprietary logic server-side, configure compatible detection
+in shadow mode, and verify changes and rollout risks. It does not make
+browser-delivered code unreadable or replace authentication and authorization.
 
 To use it in another repository, copy one `anti-rea` directory to the location
 your agent supports:
@@ -91,6 +96,11 @@ and the assets to protect. Agent discovery and invocation depend on the
 product and its configuration. Other AI agents can use the skill instructions
 directly. Installing an agent alone does not protect or deploy a project; live
 enforcement still requires an explicit decision.
+
+Example request after installation:
+
+> Use `anti-rea-protector` to assess this project and implement suitable
+> anti-REA defenses. Keep detection in shadow mode and report deployment steps.
 
 ---
 
